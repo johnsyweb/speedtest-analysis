@@ -15,18 +15,28 @@ jobs:
       pages: write
       id-token: write
 
+    env:
+      MISE_TRUSTED_CONFIG_PATHS: ${{ github.workspace }}
+
     steps:
     - name: Checkout
-      uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
     - name: Install mise
-      uses: jdx/mise-action@1648a7812b9aeae629881980618f079932869151 # v4.0.1
+      uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+      with:
+        install: true
 
-    - name: Install dependencies
-      run: pnpm install
+    - name: Cache aube store
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+      with:
+        path: ~/.local/share/aube/store/v1
+        key: ${{ runner.os }}-aube-${{ hashFiles('aube-lock.yaml') }}
+        restore-keys: |
+          ${{ runner.os }}-aube-
 
-    - name: Build web application
-      run: pnpm run web:build
+    - name: Run CI checks (install, audit, type-check, build)
+      run: ./script/cibuild
 
     - name: Setup Pages
       uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
@@ -39,3 +49,15 @@ jobs:
     - name: Deploy to GitHub Pages
       uses: actions/deploy-pages@cd2ce8fcbc39b97be8ca5fce6e763baed58fa128 # v5.0.0
       if: github.ref == 'refs/heads/main'
+
+  # Branch ruleset requires renovate-verify. aube-lock publishes it on renovate/**
+  # pushes; this job covers every other pull request once build-and-deploy is
+  # green. build-and-deploy itself runs on Renovate PRs: GitHub counts a skipped
+  # required check as passing.
+  renovate-verify:
+    needs: build-and-deploy
+    if: github.event_name == 'pull_request' && !startsWith(github.head_ref, 'renovate/')
+    runs-on: ubuntu-latest
+    steps:
+    - name: Non-Renovate merge gate
+      run: echo "CI job green; renovate-verify satisfied for non-Renovate PRs."

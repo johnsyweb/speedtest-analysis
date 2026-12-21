@@ -1,0 +1,17 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["github>johnsyweb/renovate-config"],
+  "packageRules": [
+    {
+      "description": "Major bumps break the charts, the build or the Node types, so they stay manual",
+      "matchPackageNames": [
+        "chart.js",
+        "@types/chart.js",
+        "typescript",
+        "@types/node"
+      ],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    }
+  ]
+}
