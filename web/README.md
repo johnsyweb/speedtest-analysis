@@ -44,28 +44,28 @@ This web UI was created to quickly inspect and visualise speedtest JSON files pr
 
 ### Prerequisites
 - [mise](https://mise.jdx.dev/) installed globally
-- Or manually install Node.js **20.19+** or **22.12+** and **pnpm 10+** (required for Vite 8; see root `package.json` `packageManager`)
+- Or manually install Node.js **20.19+** or **22.12+** and **aube** (see root `package.json` `packageManager`)
 
 ### Setup
 ```bash
-# Setup development environment (installs Node.js, pnpm, and dependencies)
-pnpm run setup
+# Setup development environment (installs Node.js, aube, and dependencies)
+aube run setup
 ```
 
 ### Development Server
 ```bash
-pnpm run web:dev
+aube run web:dev
 ```
 Opens development server at http://localhost:3000
 
 ### Build for Production
 ```bash
-pnpm run web:build
+aube run web:build
 ```
 
 ### Preview Production Build
 ```bash
-pnpm run web:preview
+aube run web:preview
 ```
 
 ## Usage
