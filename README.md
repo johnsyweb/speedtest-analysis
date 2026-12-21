@@ -40,10 +40,12 @@ speedtest-analysis/
 │   ├── index.html           # Main HTML template
 │   └── README.md            # Web app documentation
 ├── .github/
-│   ├── dependabot.yml        # Grouped npm and GitHub Actions version updates
+│   ├── renovate.json         # Renovate configuration (shared preset)
 │   └── workflows/
-│       ├── deploy.yml        # Build check and GitHub Pages deployment
-│       └── dependabot-auto-merge.yml  # Merges Dependabot PRs after CI passes
+│       ├── deploy.yml        # CI build check and GitHub Pages deployment
+│       └── aube-lock.yml     # Regenerates aube-lock.yaml on Renovate branches
+├── script/                  # bootstrap, audit, cibuild and friends (mise tasks)
+├── docs/adr/                # Architecture decision records
 ├── speedtest.sh             # Data collection script
 ├── com.speedtest.plist      # macOS launchd configuration
 ├── install_speedtest_deps.sh # Dependencies installer
@@ -225,10 +227,10 @@ Speedtest results are saved as JSON files in `~/SpeedtestResults/`:
 
 #### GitHub Actions workflows
 The repository includes:
-- **`.github/workflows/deploy.yml`** — builds the web application, uploads the Pages artifact, and deploys when the branch is `main`. It runs on pushes to `main` and on pull requests targeting `main`, so every proposed change goes through the same build before merge. Actions are pinned to **immutable commit SHAs** (with the corresponding release tag in a YAML comment); Dependabot can still open pull requests when newer SHAs are published.
-- **`.github/workflows/dependabot-auto-merge.yml`** — after that workflow succeeds on a Dependabot pull request, merges the pull request with a squash merge so dependency updates land without manual clicking. The pull request author must be `dependabot[bot]` and the head branch must start with `dependabot/`. Your repository must allow **squash merges** (Settings → General → Pull requests); if you only allow merge commits, change the final `gh pr merge` line in that workflow to use `--merge` instead of `--squash`. If **branch protection** requires approving reviews, either allow the GitHub Actions bot to bypass where appropriate or use a personal access token with `contents` and `pull-requests` scope stored as a repository secret and pass it to `GH_TOKEN` for that step.
+- **`.github/workflows/deploy.yml`** — builds the web application, uploads the Pages artifact, and deploys when the branch is `main`. It runs on pushes to `main` and on pull requests targeting `main`, so every proposed change goes through the same build before merge. Actions are pinned to **immutable commit SHAs** (with the corresponding release tag in a YAML comment); Renovate opens pull requests when newer SHAs are published.
+- **`.github/workflows/aube-lock.yml`** — on Renovate branches, regenerates `aube-lock.yaml`, runs `./script/cibuild` and publishes the `renovate-verify` and `build-and-deploy` check runs on the final commit.
 
-Dependabot updates are **batched** via groups in `.github/dependabot.yml`: one grouped pull request for npm dependencies and one for GitHub Actions, on the existing weekly schedule, which keeps the pull request queue small.
+Dependencies are updated by [Renovate](https://docs.renovatebot.com/) using the shared [johnsyweb/renovate-config](https://github.com/johnsyweb/renovate-config) preset, with access and the `require-ci-clean-build` branch ruleset managed in [johnsyweb/github-infra](https://github.com/johnsyweb/github-infra). The ruleset requires `renovate-verify` and `build-and-deploy`; for pull requests that are not from Renovate, the `renovate-verify` job in `deploy.yml` passes once `build-and-deploy` succeeds (see [ADR 0002](docs/adr/0002-renovate-for-dependency-updates.md)). Run `mise run update-deps` to bump within the ranges in `package.json` locally.
 
 ### Other Hosting Options
 - Netlify: Drag & drop the `dist-web` folder
