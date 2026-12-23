@@ -9,3 +9,4 @@ cd "$root/.."
 "$root/audit"
 aube run type-check
 aube run web:build
+"$root/check-site"

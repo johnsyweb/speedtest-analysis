@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+#MISE description="Fetch the johnsy.com header, navigation and footer that the page includes"
+# The fragments are published by https://github.com/johnsyweb/johnsyweb.github.io, versioned by path.
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+
+base_url="https://www.johnsy.com/chrome/v1"
+target="web/partials"
+
+mkdir -p "$target"
+for fragment in header nav footer; do
+  curl --fail --silent --show-error --location "$base_url/$fragment.html" --output "$target/site-$fragment.html"
+  test -s "$target/site-$fragment.html" || { echo "$base_url/$fragment.html is empty" >&2; exit 1; }
+done
