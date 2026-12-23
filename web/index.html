@@ -83,150 +83,25 @@
         "image": "https://www.johnsy.com/speedtest-analysis/screenshot.png"
       }
     </script>
+    <link
+      rel="stylesheet"
+      href="https://www.johnsy.com/assets/css/style.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://www.johnsy.com/assets/css/colors-light.min.css"
+      media="(prefers-color-scheme: light)"
+    />
+    <link
+      rel="stylesheet"
+      href="https://www.johnsy.com/assets/css/colors-dark.min.css"
+      media="(prefers-color-scheme: dark)"
+    />
     <style>
-      @font-face {
-        font-family: "Atkinson Hyperlegible";
-        src: url("https://www.johnsy.com/assets/fonts/Atkinson-Hyperlegible-Regular.woff2")
-          format("woff2");
-        font-weight: 400;
-        font-style: normal;
-        font-display: swap;
+      #detailedTable {
+        contain: inline-size;
+        overflow-x: auto;
       }
-      @font-face {
-        font-family: "Atkinson Hyperlegible";
-        src: url("https://www.johnsy.com/assets/fonts/Atkinson-Hyperlegible-Bold.woff2")
-          format("woff2");
-        font-weight: 700;
-        font-style: normal;
-        font-display: swap;
-      }
-      @font-face {
-        font-family: "Atkinson Hyperlegible";
-        src: url("https://www.johnsy.com/assets/fonts/Atkinson-Hyperlegible-Italic.woff2")
-          format("woff2");
-        font-weight: 400;
-        font-style: italic;
-        font-display: swap;
-      }
-      @font-face {
-        font-family: "Atkinson Hyperlegible";
-        src: url("https://www.johnsy.com/assets/fonts/Atkinson-Hyperlegible-BoldItalic.woff2")
-          format("woff2");
-        font-weight: 700;
-        font-style: italic;
-        font-display: swap;
-      }
-
-      html,
-      body {
-        margin: 0;
-        padding: 0;
-      }
-      body {
-        font-family:
-          "Atkinson Hyperlegible", "Segoe UI", Tahoma, Geneva, Verdana,
-          sans-serif;
-        font-size: 15px;
-        line-height: 1.7;
-        display: flex;
-        flex-direction: column;
-        min-height: 100vh;
-      }
-      a,
-      a:active,
-      a:visited {
-        text-decoration: none;
-        padding-bottom: 2px;
-      }
-      a:hover {
-        text-decoration: none;
-      }
-
-      .skip-link {
-        position: absolute;
-        top: -40px;
-        left: 0;
-        padding: 8px;
-        z-index: 100;
-      }
-      .skip-link:focus {
-        top: 0;
-      }
-
-      #header {
-        flex-shrink: 0;
-        margin-bottom: 50px;
-      }
-      .header-inner {
-        max-width: 65ch;
-        margin: 0 auto;
-        padding: 1rem 10px;
-      }
-      #header .breadcrumbs {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 0.5rem;
-        font-size: 0.85rem;
-        margin-bottom: 0.75rem;
-        padding: 0.35rem 0.6rem;
-        border-radius: 999px;
-        width: fit-content;
-      }
-      #header .breadcrumbs a {
-        border: none;
-      }
-      #header .breadcrumbs span[aria-current="page"] {
-        font-weight: 600;
-      }
-      #header h1 {
-        font-size: 32px;
-        margin: 0 0 4px 0;
-      }
-      #header h1 a {
-        border: none;
-      }
-      #header .header-tagline {
-        margin: 0;
-        font-size: 0.95em;
-        opacity: 0.95;
-      }
-
-      #page {
-        max-width: 1400px;
-        width: 100%;
-        margin: 0 auto;
-        padding: 0 10px;
-        flex: 1 0 0;
-      }
-      #content.container {
-        max-width: 1400px;
-        margin: 0 auto;
-        padding: 30px 10px;
-      }
-      #content h2 {
-        border-bottom: 2px solid;
-        padding-bottom: 10px;
-        margin-top: 40px;
-      }
-      #content h2:first-of-type {
-        margin-top: 0;
-      }
-
-      #footer {
-        flex-shrink: 0;
-        margin-top: 50px;
-        font-size: 0.85em;
-      }
-      .footer-inner {
-        max-width: 65ch;
-        margin: 0 auto;
-        padding: 1rem 10px;
-      }
-      #footer a {
-        border: none;
-      }
-
       .loading {
         text-align: center;
         padding: 50px;
@@ -340,6 +215,7 @@
         margin-bottom: 0;
       }
       .welcome-section code {
+        overflow-wrap: anywhere;
         padding: 0.2em 0.4em;
         border-radius: 4px;
         font-family: "Courier New", monospace;
@@ -352,85 +228,6 @@
       }
 
       @media (prefers-color-scheme: light) {
-        .skip-link,
-        .skip-link:focus {
-          background-color: #0d47a1;
-          color: #fafafa;
-        }
-        html,
-        body {
-          background-color: #fafafa;
-          color: #212121;
-        }
-        a,
-        a:active,
-        a:visited {
-          color: #1565c0;
-          border-bottom: 1px solid #bbdefb;
-        }
-        a:hover {
-          color: #0d47a1;
-          background-color: #bbdefb;
-        }
-        h1,
-        h2,
-        h3 {
-          color: #1565c0;
-        }
-        #header {
-          background-color: #1565c0;
-          color: #fafafa;
-        }
-        #header .breadcrumbs {
-          background-color: rgba(0, 0, 0, 0.25);
-          color: #fafafa;
-        }
-        #header .breadcrumbs a {
-          color: #fafafa;
-        }
-        #header .breadcrumbs a:hover {
-          background-color: transparent;
-          color: #fafafa;
-          border-bottom-color: #fafafa;
-        }
-        #header h1 a,
-        #header h1 a:visited,
-        #header h1 a:active {
-          color: #fafafa;
-        }
-        #header h1 a:hover {
-          background-color: rgba(250, 250, 250, 0.15);
-          border-color: transparent;
-          color: #fafafa;
-        }
-        #header .header-tagline,
-        #header .header-tagline a {
-          color: #fafafa;
-          border-color: rgba(250, 250, 250, 0.6);
-        }
-        #header .header-tagline a:hover {
-          background-color: rgba(250, 250, 250, 0.15);
-          border-bottom-color: #fafafa;
-        }
-        #footer {
-          background-color: #1565c0;
-          color: #fafafa;
-          border-top: none;
-        }
-        #footer a,
-        #footer a:visited,
-        #footer a:active {
-          color: #fafafa;
-          border-color: rgba(250, 250, 250, 0.6);
-        }
-        #footer a:hover {
-          background-color: rgba(250, 250, 250, 0.15);
-          color: #fafafa;
-          border-bottom-color: #fafafa;
-        }
-        #content.container {
-          background-color: #fafafa;
-        }
         #content h2 {
           border-color: #1565c0;
           color: #1565c0;
@@ -500,84 +297,6 @@
         }
       }
       @media (prefers-color-scheme: dark) {
-        .skip-link,
-        .skip-link:focus {
-          background-color: #1976d2;
-          color: #121212;
-        }
-        html,
-        body {
-          background-color: #121212;
-          color: #e0e0e0;
-        }
-        a,
-        a:active,
-        a:visited {
-          color: #64b5f6;
-          border-bottom: 1px solid #1976d2;
-        }
-        a:hover {
-          color: #90caf9;
-          background-color: #1976d2;
-        }
-        h1,
-        h2,
-        h3 {
-          color: #64b5f6;
-        }
-        #header {
-          background-color: #64b5f6;
-          color: #121212;
-        }
-        #header .breadcrumbs {
-          background-color: rgba(18, 18, 18, 0.12);
-          color: #121212;
-        }
-        #header .breadcrumbs a {
-          color: #121212;
-        }
-        #header .breadcrumbs a:hover {
-          background-color: transparent;
-          color: #121212;
-          border-bottom-color: #121212;
-        }
-        #header h1 a,
-        #header h1 a:visited,
-        #header h1 a:active {
-          color: #121212;
-        }
-        #header h1 a:hover {
-          background-color: rgba(18, 18, 18, 0.1);
-          border-color: transparent;
-          color: #121212;
-        }
-        #header .header-tagline,
-        #header .header-tagline a {
-          color: #121212;
-          border-color: rgba(18, 18, 18, 0.6);
-        }
-        #header .header-tagline a:hover {
-          background-color: rgba(18, 18, 18, 0.1);
-          border-bottom-color: #121212;
-        }
-        #footer {
-          background-color: #64b5f6;
-          color: #121212;
-        }
-        #footer a,
-        #footer a:visited,
-        #footer a:active {
-          color: #121212;
-          border-color: rgba(18, 18, 18, 0.6);
-        }
-        #footer a:hover {
-          background-color: rgba(18, 18, 18, 0.1);
-          color: #121212;
-          border-bottom-color: #121212;
-        }
-        #content.container {
-          background-color: #121212;
-        }
         #content h2 {
           border-color: #64b5f6;
           color: #64b5f6;
@@ -657,16 +376,16 @@
           <span aria-hidden="true">/</span>
           <span aria-current="page">Speedtest Analysis</span>
         </nav>
-        <h1><a href="https://www.johnsy.com/">johnsy.com</a></h1>
-        <p class="header-tagline">
-          Speedtest Analysis — Monitor your internet speed
-        </p>
+        {{> site-header}}
       </div>
     </header>
 
     <div id="page">
-      <main id="content" class="container" role="main">
-        <h2>Speedtest Analysis</h2>
+      <div id="sidebar">{{> site-nav}}</div>
+
+      <main id="content" role="main">
+        <h1>Speedtest Analysis</h1>
+        <p>Monitor your internet speed.</p>
 
         <div id="welcomeSection" class="welcome-section">
           <h2>❓ Why use this tool?</h2>
@@ -758,7 +477,12 @@
           </div>
 
           <h2>Detailed Results</h2>
-          <div id="detailedTable"></div>
+          <div
+            id="detailedTable"
+            role="region"
+            aria-label="Detailed results"
+            tabindex="0"
+          ></div>
 
           <h2>Export Data</h2>
           <button id="downloadCsvBtn" class="btn">Download CSV</button>
@@ -767,20 +491,7 @@
       </main>
     </div>
 
-    <footer id="footer">
-      <div class="footer-inner">
-        <p>
-          Copyright &copy; 2000-<span id="footer-year"></span>
-          <a rel="author" href="https://www.johnsy.com/about/"
-            ><em><abbr title="Peter Alexander Johns">paj</abbr></em></a
-          >
-          All rights (and some wrongs) reserved.
-        </p>
-            <p>
-              Hosted by <a href="https://github.com">GitHub</a>.
-            </p>
-      </div>
-    </footer>
+    {{> site-footer}}
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"></script>

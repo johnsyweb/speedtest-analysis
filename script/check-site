@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+#MISE description="Check that the built page carries the johnsy.com chrome"
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+
+page="dist-web/index.html"
+
+for expected in 'class="site-title"' 'href="https://www.johnsy.com/search/"' '<footer id="footer">'; do
+  grep -qF "$expected" "$page" || { echo "$page lacks $expected" >&2; exit 1; }
+done
+
+if grep -qF '{{' "$page"; then
+  echo "$page has an include that was not rendered" >&2
+  exit 1
+fi

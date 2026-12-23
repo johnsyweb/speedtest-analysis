@@ -23,7 +23,7 @@ This repository contains both the data-collection scripts (for automated speedte
 - **📋 Detailed Tables** - Complete test-by-test breakdown with sortable columns
 - **💾 CSV Export** - Download processed data for external analysis
 - **📱 Responsive Design** - Works on all devices and screen sizes
-- **🎨 johnsy.com styling** - Matches main site palette, header, footer and breadcrumbs; light and dark mode
+- **🎨 johnsy.com styling** - Shares the main site's header, navigation, footer and stylesheets; light and dark mode
 - **⚡ Real-time Processing** - Instant analysis of uploaded data
 
 ## 📁 Project Structure
@@ -224,6 +224,15 @@ Speedtest results are saved as JSON files in `~/SpeedtestResults/`:
    - Source: "GitHub Actions"
 3. Push to main branch - automatic deployment starts!
 4. Access your app at: `https://your-username.github.io/speedtest-analysis/`
+
+#### Header, navigation and footer
+The page shares [johnsy.com's site chrome](https://github.com/johnsyweb/johnsyweb.github.io#site-chrome-for-other-sites). `web:dev` and `web:build` first run `script/site-chrome`, which fetches the fragments into `web/partials/` (so both need network access), and [vite-plugin-handlebars](https://github.com/alexlafroscia/vite-plugin-handlebars) includes them in `web/index.html`. A fragment that cannot be fetched fails the build, and `script/check-site` fails CI if the chrome is missing from the output, so the previous deployment stays live.
+
+A change on johnsy.com appears here at the next deployment. To redeploy without a code change:
+
+```bash
+gh workflow run deploy.yml
+```
 
 #### GitHub Actions workflows
 The repository includes:

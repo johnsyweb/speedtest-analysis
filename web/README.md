@@ -62,6 +62,7 @@ Opens development server at http://localhost:3000
 ```bash
 aube run web:build
 ```
+The build and the development server first fetch the johnsy.com header, navigation and footer, so both need network access. See [the main README](../README.md#header-navigation-and-footer).
 
 ### Preview Production Build
 ```bash

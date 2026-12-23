@@ -6,11 +6,11 @@
   "scripts": {
     "build": "tsc",
     "start": "ts-node speedtest-viz.ts",
-    "dev": "vite",
+    "dev": "./script/site-chrome && vite",
     "analyze": "ts-node speedtest-viz.ts",
     "install-deps": "./install_speedtest_deps.sh",
-    "web:dev": "vite",
-    "web:build": "vite build",
+    "web:dev": "./script/site-chrome && vite",
+    "web:build": "./script/site-chrome && vite build",
     "web:preview": "vite preview",
     "setup": "mise install && aube install",
     "clean": "rm -rf node_modules aube-lock.yaml",
@@ -18,12 +18,13 @@
   },
   "dependencies": {
     "@types/node": "^20.19.30",
-    "typescript": "^5.9.3",
-    "ts-node": "^10.0.0"
+    "ts-node": "^10.0.0",
+    "typescript": "^5.9.3"
   },
   "devDependencies": {
     "@types/chart.js": "^2.9.0",
-    "vite": "^8.0.10"
+    "vite": "^8.0.10",
+    "vite-plugin-handlebars": "^2.0.3"
   },
   "bin": {
     "speedtest-analysis": "./speedtest-viz.ts"
