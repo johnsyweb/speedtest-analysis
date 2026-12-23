@@ -9,6 +9,7 @@ pnpm-debug.log*
 # Build outputs
 dist/
 build/
+dist-web/
 *.js.map
 
 # Generated files
