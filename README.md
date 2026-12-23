@@ -289,3 +289,7 @@ Contributions welcome for:
 
 - A placeholder screenshot is available at `web/public/screenshot.svg` and is referenced in the web UI for social sharing and previews.
 - A `sitemap.xml` is provided at `web/sitemap.xml` to aid discovery by crawlers; update the URLs if you host on a different domain.
+
+## Dependency audit
+
+Dependencies are audited on every pull request and push to `main`, and weekly by the [`aube-audit`](.github/workflows/aube-audit.yml) workflow.
