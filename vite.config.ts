@@ -1,10 +1,10 @@
-import { defineConfig } from 'vite';
+import { defineConfig } from "vite";
 
 export default defineConfig({
-  base: '/speedtest-analysis/',
-  root: 'web',
+  base: "/speedtest-analysis/",
+  root: "web",
   build: {
-    outDir: '../dist-web',
+    outDir: "../dist-web",
     emptyOutDir: true,
   },
   server: {
