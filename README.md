@@ -1,4 +1,3 @@
-
 # Speedtest Analysis
 
 A TypeScript web application for analysing and visualising speedtest data with public IP detection, interactive charts, and detailed reporting.
@@ -59,6 +58,7 @@ speedtest-analysis/
 ## 🛠️ Quick Start
 
 ### Local Development
+
 ```bash
 # Setup development environment (installs Node.js, aube, and dependencies)
 aube run setup
@@ -72,6 +72,7 @@ aube run web:build
 ```
 
 ### Deploy to GitHub Pages
+
 ```bash
 # 1. Fork this repository
 # 2. Enable GitHub Pages in repository settings:
@@ -97,6 +98,7 @@ This project uses `mise` for development environment management and [aube](https
 - **Local tasks**: `mise run bootstrap`, `update`, `update-deps` and `cibuild`
 
 #### Prerequisites
+
 - [mise](https://mise.jdx.dev/) installed globally (the repo pins Node 22 via `.tool-versions`; any version matching `^20.19.0 || >=22.12.0` is acceptable)
 - Or manually install Node.js **20.19+** or **22.12+** and **aube** (see `packageManager` in `package.json`)
 
@@ -139,6 +141,7 @@ launchctl load ~/Library/LaunchAgents/com.speedtest.plist
 ```
 
 Notes:
+
 - Results are saved to `~/SpeedtestResults/`.
 - The `speedtest.sh` script captures local interface info using `jc --ifconfig` and attaches it to each JSON result under the `x-ifconfig` key.
 - Old files are rotated; the script keeps approximately the last 72 hours of data.
@@ -146,17 +149,20 @@ Notes:
 ## 📊 What You Get
 
 ### Summary Statistics
+
 - Average, min, max speeds and ping
 - ISP and server information
 - Time range with local timezone
 
 ### Interactive Chart
+
 - Download, upload, and ping over time
 - Colour-coded points (red = public IP, blue = private IP)
 - Clickable data points opening speedtest URLs
 - Hover tooltips with metadata
 
 ### Detailed Table
+
 - Complete test-by-test breakdown
 - Local timestamps for each test
 - IP type indicators (PUBLIC/Private)
@@ -164,6 +170,7 @@ Notes:
 - Network interface information
 
 ### CSV Export
+
 - Complete dataset with UTC and local timestamps
 - One-click download functionality
 - All metadata included
@@ -208,16 +215,17 @@ Speedtest results are saved as JSON files in `~/SpeedtestResults/`:
 }
 ```
 
-
 ## 🚀 Deployment Options
 
 ### GitHub Pages
+
 - Free hosting with automatic deployments
 - Custom domain support
 - HTTPS enabled by default
 - Automatic builds on every push
 
 #### Setup Instructions:
+
 1. Fork this repository to your GitHub account
 2. Enable GitHub Pages:
    - Go to Settings > Pages
@@ -226,6 +234,7 @@ Speedtest results are saved as JSON files in `~/SpeedtestResults/`:
 4. Access your app at: `https://your-username.github.io/speedtest-analysis/`
 
 #### Header, navigation and footer
+
 The page shares [johnsy.com's site chrome](https://github.com/johnsyweb/johnsyweb.github.io#site-chrome-for-other-sites). `web:dev` and `web:build` first run `script/site-chrome`, which fetches the fragments into `web/partials/` (so both need network access), and [vite-plugin-handlebars](https://github.com/alexlafroscia/vite-plugin-handlebars) includes them in `web/index.html`. A fragment that cannot be fetched fails the build, and `script/check-site` fails CI if the chrome is missing from the output, so the previous deployment stays live.
 
 A change on johnsy.com appears here at the next deployment. To redeploy without a code change:
@@ -235,13 +244,16 @@ gh workflow run deploy.yml
 ```
 
 #### GitHub Actions workflows
+
 The repository includes:
+
 - **`.github/workflows/deploy.yml`** — builds the web application, uploads the Pages artifact, and deploys when the branch is `main`. It runs on pushes to `main` and on pull requests targeting `main`, so every proposed change goes through the same build before merge. Actions are pinned to **immutable commit SHAs** (with the corresponding release tag in a YAML comment); Renovate opens pull requests when newer SHAs are published.
 - **`.github/workflows/aube-lock.yml`** — on Renovate branches, regenerates `aube-lock.yaml`, runs `./script/cibuild` and publishes the `renovate-verify` and `build-and-deploy` check runs on the final commit.
 
 Dependencies are updated by [Renovate](https://docs.renovatebot.com/) using the shared [johnsyweb/renovate-config](https://github.com/johnsyweb/renovate-config) preset, with access and the `require-ci-clean-build` branch ruleset managed in [johnsyweb/github-infra](https://github.com/johnsyweb/github-infra). The ruleset requires `renovate-verify` and `build-and-deploy`; for pull requests that are not from Renovate, the `renovate-verify` job in `deploy.yml` passes once `build-and-deploy` succeeds (see [ADR 0002](docs/adr/0002-renovate-for-dependency-updates.md)). Run `mise run update-deps` to bump within the ranges in `package.json` locally.
 
 ### Other Hosting Options
+
 - Netlify: Drag & drop the `dist-web` folder
 - Vercel: Connect your GitHub repository
 - Firebase Hosting: Upload the `dist-web` folder
@@ -276,6 +288,7 @@ MIT License - Free to use and modify.
 ## 🤝 Contributing
 
 Contributions welcome for:
+
 - Additional chart types
 - Export formats
 - UI improvements
