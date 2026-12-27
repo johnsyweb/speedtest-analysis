@@ -248,7 +248,7 @@ gh workflow run deploy.yml
 The repository includes:
 
 - **`.github/workflows/deploy.yml`** — builds the web application, uploads the Pages artifact, and deploys when the branch is `main`. It runs on pushes to `main` and on pull requests targeting `main`, so every proposed change goes through the same build before merge. Actions are pinned to **immutable commit SHAs** (with the corresponding release tag in a YAML comment); Renovate opens pull requests when newer SHAs are published.
-- **`.github/workflows/aube-lock.yml`** — on Renovate branches, regenerates `aube-lock.yaml`, runs `./script/cibuild`, publishes the `renovate-verify` check run on the final commit, and starts `deploy.yml` with `workflow_dispatch` after a lockfile commit so `build-and-deploy` runs there.
+- **`.github/workflows/aube-lock.yml`** — on Renovate branches, regenerates `aube-lock.yaml`, runs `./script/cibuild`, publishes the `renovate-verify` check run on the final commit, and approves the pull request runs waiting on a lockfile commit so `build-and-deploy` runs there.
 
 Dependencies are updated by [Renovate](https://docs.renovatebot.com/) using the shared [johnsyweb/renovate-config](https://github.com/johnsyweb/renovate-config) preset, with access and the `require-ci-clean-build` branch ruleset managed in [johnsyweb/github-infra](https://github.com/johnsyweb/github-infra). The ruleset requires `renovate-verify` and `build-and-deploy`; for pull requests that are not from Renovate, the `renovate-verify` job in `deploy.yml` passes once `build-and-deploy` succeeds (see [ADR 0002](docs/adr/0002-renovate-for-dependency-updates.md)). Run `mise run update-deps` to bump within the ranges in `package.json` locally.
 
