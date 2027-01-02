@@ -306,3 +306,7 @@ Contributions welcome for:
 ## Dependency audit
 
 Dependencies are audited on every pull request and push to `main`, and weekly by the [`aube-audit`](.github/workflows/aube-audit.yml) workflow.
+
+## License
+
+[MIT](LICENSE)

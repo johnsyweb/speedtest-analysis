@@ -1,0 +1,5 @@
+description: A TypeScript web application for analysing and visualising speedtest data with public IP detection, interactive charts, and detailed reporting.
+homepage: "https://www.johnsy.com/speedtest-analysis/"
+topics:
+  - speedtest
+  - speedtest-cli
